@@ -1,0 +1,39 @@
+# =========================
+# Java / Spring Boot
+# =========================
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# =========================
+# IntelliJ IDEA / VS Code
+# =========================
+.idea/
+*.iml
+.vscode/
+out/
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Environment / Config Files
+# =========================
+# Never commit your app credentials or secrets
+application.properties
+application.yml
+.env
+src/main/resources/application.properties
+
+# =========================
+# Build tools
+# =========================
+.mvn/
+.gradle/
+build/
