@@ -26,10 +26,8 @@ Thumbs.db
 # Environment / Config Files
 # =========================
 # Never commit your app credentials or secrets
-application.properties
 application.yml
 .env
-src/main/resources/application.properties
 
 # =========================
 # Build tools

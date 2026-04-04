@@ -1,0 +1,26 @@
+remote: error: GH013: Repository rule violations found for refs/heads/feature/issue-1-mobile-interface.        
+remote: 
+remote: - GITHUB PUSH PROTECTION        
+remote:   ΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇö        
+remote:     Resolve the following violations before pushing again        
+remote: 
+remote:     - Push cannot contain secrets        
+remote: 
+remote:             
+remote:      (?) Learn how to resolve a blocked push        
+remote:      https://docs.github.com/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/working-with-push-protection-from-the-command-line#resolving-a-blocked-push        
+remote:             
+remote:             
+remote:       ΓÇöΓÇö Groq API Key ΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇöΓÇö        
+remote:        locations:        
+remote:          - commit: 32f2824a9bbbfa9012c668764344349353bec989        
+remote:            path: server/src/main/resources/application.properties:33        
+remote:             
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.        
+remote:        https://github.com/RIsHaBHMiShrA2710/expense_tracker/security/secret-scanning/unblock-secret/3BtrV6pqpWSyWMQFBu4AWtBitY7        
+remote:             
+remote: 
+remote: 
+To https://github.com/RIsHaBHMiShrA2710/expense_tracker.git
+ ! [remote rejected] feature/issue-1-mobile-interface -> feature/issue-1-mobile-interface (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/RIsHaBHMiShrA2710/expense_tracker.git'

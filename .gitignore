@@ -8,8 +8,6 @@ Thumbs.db
 .env
 .env.*
 *.local
-application.properties
-application.yml
 application-*.properties
 application-*.yml
 
