@@ -17,8 +17,12 @@ public class CorsConfig {
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         CorsConfiguration config = new CorsConfiguration();
 
-        // Allow your frontend origin explicitly
-        config.setAllowedOrigins(List.of("http://localhost:5173"));
+        // Allow your frontend origins
+        config.setAllowedOrigins(List.of(
+                "http://localhost:5173",
+                "http://10.0.2.2:8081",
+                "http://localhost:8081",
+                "http://localhost:19006"));
 
         // Allow all standard HTTP methods
         config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "HEAD"));

@@ -16,15 +16,15 @@ import java.util.List;
 @RequiredArgsConstructor
 public class TransactionController {
 
-    private final TransactionRepo transactionRepo;
-    private final UserRepo userRepo;
+        private final TransactionRepo transactionRepo;
+        private final UserRepo userRepo;
 
-    @GetMapping
-    public ResponseEntity<List<Transaction>> getUserTransactions(Principal principal) {
-        User user = userRepo.findByEmail(principal.getName())
-                .orElseThrow(() -> new RuntimeException("User not found"));
+        @GetMapping
+        public ResponseEntity<List<Transaction>> getUserTransactions(Principal principal) {
+                User user = userRepo.findByEmail(principal.getName())
+                                .orElseThrow(() -> new RuntimeException("User not found"));
 
-        List<Transaction> transactions = transactionRepo.findAllByUserOrderByTransactionDateDesc(user);
-        return ResponseEntity.ok(transactions);
-    }
+                List<Transaction> transactions = transactionRepo.findAllByUserOrderByTransactionDateDesc(user);
+                return ResponseEntity.ok(transactions);
+        }
 }

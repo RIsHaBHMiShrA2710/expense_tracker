@@ -36,8 +36,8 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
 
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request,
-                                        HttpServletResponse response,
-                                        Authentication authentication) throws IOException, ServletException {
+            HttpServletResponse response,
+            Authentication authentication) throws IOException, ServletException {
 
         try {
             OAuth2AuthenticationToken oauthToken = (OAuth2AuthenticationToken) authentication;
@@ -46,8 +46,7 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
             // 2. Fetch the Authorized Client to get tokens
             OAuth2AuthorizedClient client = authorizedClientService.loadAuthorizedClient(
                     oauthToken.getAuthorizedClientRegistrationId(),
-                    oauthToken.getName()
-            );
+                    oauthToken.getName());
 
             String accessToken = client.getAccessToken().getTokenValue();
             String refreshToken = null;
@@ -73,8 +72,17 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
             // Generate JWT token for your app
             String jwt = jwtService.generateToken(user.getEmail());
 
-            // Redirect to frontend
-            String redirectUrl = frontendRedirectUrl + "?token=" + jwt + "&user=" +
+            String mobileRedirectUri = (String) request.getSession().getAttribute("mobileRedirectUri");
+            String targetBaseUrl;
+            if (mobileRedirectUri != null) {
+                targetBaseUrl = mobileRedirectUri;
+                request.getSession().removeAttribute("mobileRedirectUri"); // clear it
+            } else {
+                targetBaseUrl = frontendRedirectUrl;
+            }
+
+            // Redirect appropriately
+            String redirectUrl = targetBaseUrl + "?token=" + jwt + "&user=" +
                     java.net.URLEncoder.encode("{\"email\":\"" + email + "\",\"name\":\"" + name + "\"}", "UTF-8");
 
             response.sendRedirect(redirectUrl);
@@ -85,7 +93,8 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
         }
     }
 
-    private User findOrCreateUser(String email, String name, String providerId, String accessToken, String refreshToken) {
+    private User findOrCreateUser(String email, String name, String providerId, String accessToken,
+            String refreshToken) {
         Optional<User> existingUser = userRepository.findByEmail(email);
 
         User user;

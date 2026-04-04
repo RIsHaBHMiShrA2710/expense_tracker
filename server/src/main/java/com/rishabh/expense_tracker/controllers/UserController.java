@@ -23,10 +23,9 @@ public class UserController {
     private JwtService jwtService;
 
     @PostMapping("/login")
-    public String login(@RequestBody User user){
+    public String login(@RequestBody User user) {
         Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(user.getEmail(), user.getPassword())
-        );
+                new UsernamePasswordAuthenticationToken(user.getEmail(), user.getPassword()));
 
         if (authentication.isAuthenticated()) {
             return jwtService.generateToken(user.getEmail());
@@ -37,13 +36,22 @@ public class UserController {
     }
 
     @PostMapping("/register")
-    public String register(@RequestBody User user){
+    public String register(@RequestBody User user) {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         userService.saveUser(user);
         return "User Saved Successfuly";
     }
+
     @GetMapping(value = "/hello")
-    public String hello(){
+    public String hello() {
         return "Hello World";
+    }
+
+    @GetMapping("/mobile/google")
+    public void mobileGoogleLogin(jakarta.servlet.http.HttpServletRequest request,
+            jakarta.servlet.http.HttpServletResponse response, @RequestParam String redirectUri)
+            throws java.io.IOException {
+        request.getSession().setAttribute("mobileRedirectUri", redirectUri);
+        response.sendRedirect("/oauth2/authorize/google");
     }
 }

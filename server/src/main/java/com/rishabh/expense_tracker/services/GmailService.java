@@ -1,6 +1,5 @@
 package com.rishabh.expense_tracker.services;
 
-
 import com.rishabh.expense_tracker.model.Transaction;
 import com.rishabh.expense_tracker.repo.UserRepo;
 import com.rishabh.expense_tracker.model.User;
@@ -37,15 +36,14 @@ public class GmailService {
     private final UserRepo userRepo;
 
     // Max results 500 for better throughput
-    private static final String GMAIL_LIST_URL =
-            "https://www.googleapis.com/gmail/v1/users/me/messages?q={query}&maxResults=500";
+    private static final String GMAIL_LIST_URL = "https://www.googleapis.com/gmail/v1/users/me/messages?q={query}&maxResults=500";
 
-    private static final String MESSAGE_API_URL =
-            "https://gmail.googleapis.com/gmail/v1/users/me/messages/{id}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date";
+    private static final String MESSAGE_API_URL = "https://gmail.googleapis.com/gmail/v1/users/me/messages/{id}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date";
 
     // HDFC Specific Patterns
     private static final Pattern HDFC_AMOUNT_PATTERN = Pattern.compile("Rs\\.?([0-9,]+\\.[0-9]{2})");
-    private static final Pattern HDFC_TXN_TYPE_PATTERN = Pattern.compile("(debited|credited)", Pattern.CASE_INSENSITIVE);
+    private static final Pattern HDFC_TXN_TYPE_PATTERN = Pattern.compile("(debited|credited)",
+            Pattern.CASE_INSENSITIVE);
 
     // Updated to match "to VPA" (debit) AND "by VPA" (credit)
     private static final Pattern HDFC_MERCHANT_PATTERN = Pattern.compile("(?:to|by) VPA\\s+(.*?)\\s+on");
@@ -74,7 +72,8 @@ public class GmailService {
             dateQuery = " after:" + now.minusYears(1).toString().replace("-", "/");
         }
 
-        // Updated Query: Looks for "UPI" anywhere + HDFC sender + debited/credited keywords
+        // Updated Query: Looks for "UPI" anywhere + HDFC sender + debited/credited
+        // keywords
         String queryParam = "from:alerts@hdfcbank.net \"UPI\" (debited OR credited)" + dateQuery;
 
         List<String> allMessageIds = new ArrayList<>();
@@ -88,11 +87,11 @@ public class GmailService {
             }
 
             ResponseEntity<Map> response = restTemplate.exchange(
-                    url, HttpMethod.GET, request, Map.class, queryParam
-            );
+                    url, HttpMethod.GET, request, Map.class, queryParam);
 
             Map<String, Object> body = response.getBody();
-            if (body == null) break;
+            if (body == null)
+                break;
 
             List<Map<String, String>> messages = (List<Map<String, String>>) body.get("messages");
             if (messages != null) {
@@ -113,8 +112,8 @@ public class GmailService {
     }
 
     public Transaction parseTransaction(RawEmail raw, Map<String, Object> emailData) {
-        List<Map<String, String>> headers =
-                (List<Map<String, String>>) ((Map<String, Object>) emailData.get("payload")).get("headers");
+        List<Map<String, String>> headers = (List<Map<String, String>>) ((Map<String, Object>) emailData.get("payload"))
+                .get("headers");
 
         String from = getHeader(headers, "From");
         String dateHeader = getHeader(headers, "Date");
@@ -138,7 +137,8 @@ public class GmailService {
 
     private Transaction parseHdfcUpiTransaction(String snippet, RawEmail raw, String dateHeader) {
         Matcher amountMatch = HDFC_AMOUNT_PATTERN.matcher(snippet);
-        if (!amountMatch.find()) return null;
+        if (!amountMatch.find())
+            return null;
         BigDecimal amount = new BigDecimal(amountMatch.group(1).replace(",", ""));
 
         Matcher txnTypeMatch = HDFC_TXN_TYPE_PATTERN.matcher(snippet);
@@ -177,7 +177,8 @@ public class GmailService {
         return txn;
     }
 
-    private record MerchantInfo(String cleanName, String type) {}
+    private record MerchantInfo(String cleanName, String type) {
+    }
 
     private MerchantInfo cleanMerchantAndClassify(String rawMerchant) {
         Matcher matcher = VPA_NAME_SPLIT.matcher(rawMerchant);
@@ -186,7 +187,8 @@ public class GmailService {
             String name = matcher.group(2).trim();
             boolean isPersonal = vpa.matches("^[0-9]{10}@.*");
             String type = isPersonal ? "PERSONAL" : "MERCHANT";
-            if (name.isEmpty()) name = vpa;
+            if (name.isEmpty())
+                name = vpa;
             return new MerchantInfo(name, type);
         }
         return new MerchantInfo(rawMerchant, "UNKNOWN");
@@ -202,7 +204,8 @@ public class GmailService {
     }
 
     private String getHeader(List<Map<String, String>> headers, String name) {
-        if (headers == null) return "";
+        if (headers == null)
+            return "";
         return headers.stream()
                 .filter(h -> h.get("name").equalsIgnoreCase(name))
                 .findFirst()
@@ -228,11 +231,13 @@ public class GmailService {
         params.add("grant_type", "refresh_token");
         params.add("refresh_token", user.getGoogleRefreshToken());
 
-        ResponseEntity<Map> response = restTemplate.postForEntity(tokenUri, new HttpEntity<>(params, headers), Map.class);
+        ResponseEntity<Map> response = restTemplate.postForEntity(tokenUri, new HttpEntity<>(params, headers),
+                Map.class);
         Map body = response.getBody();
         String newAccessToken = (String) body.get("access_token");
 
-        if (newAccessToken == null) throw new RuntimeException("Failed to refresh token: " + body);
+        if (newAccessToken == null)
+            throw new RuntimeException("Failed to refresh token: " + body);
 
         user.setGoogleAccessToken(newAccessToken);
         userRepo.save(user);
@@ -267,7 +272,8 @@ public class GmailService {
         HttpHeaders headers = new HttpHeaders();
         headers.setBearerAuth(accessToken);
         HttpEntity<Void> request = new HttpEntity<>(headers);
-        ResponseEntity<Map> response = restTemplate.exchange(MESSAGE_API_URL, HttpMethod.GET, request, Map.class, messageId);
+        ResponseEntity<Map> response = restTemplate.exchange(MESSAGE_API_URL, HttpMethod.GET, request, Map.class,
+                messageId);
         return response.getBody();
     }
 }
