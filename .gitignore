@@ -1,0 +1,19 @@
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Global Secrets & Environment
+.env
+.env.*
+*.local
+application-*.properties
+application-*.yml
+
+# Builds
+node_modules/
+dist/
+build/
+target/
+.expo/
